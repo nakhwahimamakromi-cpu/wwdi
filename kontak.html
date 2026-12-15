@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontak - Wadi &amp; Ikan Asin Imam - 2510020018</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="logo">Wadi &amp; Ikan Asin <span>Imam</span></a>
+    <button class="hamburger" id="hamburger">&#9776;</button>
+    <nav>
+      <ul class="menu" id="menu">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="produk.html">Produk</a></li>
+        <li><a href="pesan.html">Pesan</a></li>
+        <li><a href="tentang.html">Tentang Kami</a></li>
+        <li><a href="kontak.html" class="aktif">Kontak</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="kontainer">
+    <h2 class="judul-bagian">Kontak Kami</h2>
+
+    <!-- ===== Tabel Lokasi Cabang ===== -->
+    <table class="tabel-cabang">
+      <caption>Lokasi Cabang Wadi &amp; Ikan Asin Imam</caption>
+      <thead>
+        <tr>
+          <th rowspan="2">No</th>
+          <th rowspan="2">Nama Cabang</th>
+          <th rowspan="2">Alamat</th>
+          <th colspan="2">Jam Buka</th>
+          <th rowspan="2">Telepon</th>
+        </tr>
+        <tr>
+          <th>Senin - Sabtu</th>
+          <th>Minggu</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Cabang Pasar Lama</td>
+          <td>Jl. Pasar Lama No. 12, Banjarmasin</td>
+          <td>07.00 - 17.00</td>
+          <td>07.00 - 12.00</td>
+          <td>0511-3351234</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Cabang Martapura</td>
+          <td>Jl. Ahmad Yani Km 39, Martapura</td>
+          <td>08.00 - 17.00</td>
+          <td>Tutup</td>
+          <td>0511-4721234</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Cabang Banjarbaru</td>
+          <td>Jl. Panglima Batur No. 5, Banjarbaru</td>
+          <td>08.00 - 18.00</td>
+          <td>08.00 - 12.00</td>
+          <td>0511-4781234</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===== Formulir Kritik dan Saran ===== -->
+    <form class="form-pesan" id="formSaran" action="#" method="post">
+      <fieldset>
+        <legend>Kritik dan Saran</legend>
+
+        <p>
+          <label for="namaSaran">Nama Lengkap</label><br>
+          <input type="text" id="namaSaran" name="nama" placeholder="contoh: Siti Aisyah" required>
+        </p>
+
+        <p>
+          <label for="emailSaran">Email</label><br>
+          <input type="email" id="emailSaran" name="email" placeholder="nama@email.com" required>
+        </p>
+
+        <p>
+          <label for="kategori">Kategori</label><br>
+          <select id="kategori" name="kategori" required>
+            <option value="">-- Pilih kategori --</option>
+            <option value="produk">Kualitas Produk</option>
+            <option value="pelayanan">Pelayanan</option>
+            <option value="pengiriman">Pengiriman</option>
+            <option value="harga">Harga</option>
+            <option value="lainnya">Lainnya</option>
+          </select>
+        </p>
+
+        <fieldset>
+          <legend>Penilaian (1 = buruk, 5 = sangat baik)</legend>
+          <input type="radio" id="nilai1" name="nilai" value="1" required>
+          <label for="nilai1">1</label>
+          <input type="radio" id="nilai2" name="nilai" value="2">
+          <label for="nilai2">2</label>
+          <input type="radio" id="nilai3" name="nilai" value="3">
+          <label for="nilai3">3</label>
+          <input type="radio" id="nilai4" name="nilai" value="4">
+          <label for="nilai4">4</label>
+          <input type="radio" id="nilai5" name="nilai" value="5">
+          <label for="nilai5">5</label>
+        </fieldset>
+
+        <p>
+          <label for="saran">Kritik dan Saran</label><br>
+          <textarea id="saran" name="saran" rows="5" cols="40" required></textarea>
+        </p>
+
+        <p>
+          <input type="checkbox" id="setuju" name="setuju" value="ya">
+          <label for="setuju">Saya bersedia dihubungi untuk tindak lanjut</label>
+        </p>
+      </fieldset>
+
+      <p>
+        <button type="submit">Kirim</button>
+        <button type="reset">Ulangi</button>
+      </p>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Wadi &amp; Ikan Asin Imam &middot; NAMA ANDA - 2510020018</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

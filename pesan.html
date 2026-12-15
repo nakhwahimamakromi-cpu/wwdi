@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesan - Wadi &amp; Ikan Asin 2510020018</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js"></script>
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="logo">Wadi <span>&amp; Ikan Asin imam</span></a>
+    <button class="hamburger" id="hamburger">&#9776;</button>
+    <nav>
+      <ul class="menu" id="menu">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="produk.html">Produk</a></li>
+        <li><a href="pesan.html" class="aktif">Pesan</a></li>
+        <li><a href="tentang.html">Tentang Kami</a></li>
+        <li><a href="kontak.html">Kontak</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="kontainer">
+    <h2 class="judul-bagian">Formulir Pemesanan</h2>
+    <form class="form-pesan" id="formPesanWA" action="#" method="post">
+      <fieldset>
+        <legend>Data Pemesan</legend>
+        <p>
+          <p class="total">Total Bayar: <span id="total">Rp45.000</span></p>
+          <p id="pesanError" class="error"></p>
+          <label for="nama">Nama Lengkap</label><br>
+          <input type="text" id="nama" name="nama" placeholder="contoh: Siti Aisyah" required>
+        </p>
+        <p>
+          <label for="wa">Nomor WhatsApp</label><br>
+          <input type="tel" id="wa" name="wa" placeholder="08xxxxxxxxxx" required>
+        </p>
+        <p>
+          <label for="alamat">Alamat Pengantaran</label><br>
+          <textarea id="alamat" name="alamat" rows="3" cols="40" required></textarea>
+        </p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Detail Pesanan</legend>
+        <p>
+          <label for="produk">Pilih Wadi / Ikan Asin</label><br>
+          <select id="produk" name="produk">
+            <option value="Wadi Patin - Rp25.000">Wadi Patin - Rp25.000</option>
+            <option value="Ikan Asin Sepat - Rp20.000">Ikan Asin Sepat - Rp20.000</option>
+            <option value="Ikan Asin Telang - Rp30.000">Ikan Asin Telang - Rp30.000</option>
+            <option value="Pakasam - Rp22.000">Pakasam - Rp22.000</option>
+          </select>
+        </p>
+        <p>
+          <label for="jumlah">Jumlah</label><br>
+          <input type="number" id="jumlah" name="jumlah" min="1" value="1">
+        </p>
+        <p>
+          <label for="tanggal">Tanggal Antar</label><br>
+          <input type="date" id="tanggal" name="tanggal" required>
+        </p>
+        <p>
+          Metode Pembayaran:<br>
+          <input type="radio" id="cod" name="bayar" value="Bayar di tempat (COD)" checked>
+          <label for="cod">Bayar di tempat (COD)</label><br>
+          <input type="radio" id="transfer" name="bayar" value="Transfer bank">
+          <label for="transfer">Transfer bank</label>
+        </p>
+        <p>
+          <input type="checkbox" id="kartu" name="kartu">
+          <label for="kartu">Tambah catatan / kartu ucapan (gratis)</label>
+        </p>
+      </fieldset>
+
+      <p>
+        <button type="submit">Kirim ke WhatsApp</button>
+        <button type="reset">Ulangi</button>
+      </p>
+    </form>
+  </main>
+
+  <footer class="footer">
+    <p>
+      Jl. Adhyaksa No. 2, Banjarmasin &middot;
+      WhatsApp: <a href="https://wa.me/628219790831?text=Halo%20Wadi%20%26%20Ikan%20Asin%2C%20saya%20ingin%20bertanya%20produk." target="_blank" rel="noopener">08219790831</a>
+    </p>
+    <p>&copy; 2026 Wadi &amp; Ikan Asin - Muhammad imam nakhwah akromi (2510020018)</p>
+  </footer>
+
+  <script>
+    document.getElementById("formPesanWA").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const nomorWA = "628219790831";
+      const nama = document.getElementById("nama").value.trim();
+      const waPembeli = document.getElementById("wa").value.trim();
+      const alamat = document.getElementById("alamat").value.trim();
+      const produk = document.getElementById("produk").value;
+      const jumlah = document.getElementById("jumlah").value;
+      const tanggal = document.getElementById("tanggal").value;
+      const bayar = document.querySelector('input[name="bayar"]:checked').value;
+      const kartu = document.getElementById("kartu").checked ? "Ya (gratis)" : "Tidak";
+
+      const pesan =
+        `Halo Wadi & Ikan Asin, saya ingin memesan:\n` +
+        `- Nama: ${nama}\n` +
+        `- No. WA: ${waPembeli}\n` +
+        `- Alamat: ${alamat}\n` +
+        `- Produk: ${produk}\n` +
+        `- Jumlah: ${jumlah}\n` +
+        `- Tanggal Antar: ${tanggal}\n` +
+        `- Pembayaran: ${bayar}\n` +
+        `- Kartu Ucapan: ${kartu}`;
+
+      const urlWA = `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`;
+      window.open(urlWA, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
